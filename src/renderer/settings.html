@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+<title>反重力设置 · Antigravity 白璃流光</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --border: rgba(0, 0, 0, 0.09);
+    --text: #1c1e21;
+    --muted: #606770;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --btn-bg: #eef1f5;
+    --btn-hover: #e2e7ee;
+    --danger: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #181a1f;
+      --card: #22252c;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #60a5fa;
+      --accent-hover: #3b82f6;
+      --btn-bg: #2d313a;
+      --btn-hover: #373c47;
+      --danger: #f87171;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px 18px 18px;
+    background: var(--bg); color: var(--text);
+    font: 13px/1.45 "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+    user-select: none;
+  }
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 0 0 8px;
+    letter-spacing: 0.02em;
+  }
+  label.chk {
+    display: flex; align-items: center; gap: 8px;
+    padding: 4px 0; cursor: pointer;
+  }
+  label.chk input[type="checkbox"] {
+    width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; margin: 0;
+  }
+  .slider-row { padding: 5px 0; }
+  .slider-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .slider-val { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; }
+  input[type="range"] {
+    width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer;
+  }
+  .preset-row {
+    display: flex; align-items: center; gap: 6px; margin-bottom: 7px;
+  }
+  .preset-row:last-child { margin-bottom: 0; }
+  .preset-label { width: 84px; flex-shrink: 0; font-size: 12.5px; }
+  select {
+    flex: 1; min-width: 0;
+    padding: 5px 8px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--btn-bg); color: var(--text);
+    font: inherit; outline: none;
+  }
+  button {
+    padding: 6px 11px; border-radius: 7px;
+    border: 1px solid var(--border); background: var(--btn-bg); color: var(--text);
+    font: inherit; cursor: pointer; transition: background .12s ease;
+  }
+  button:hover:not(:disabled) { background: var(--btn-hover); }
+  button:disabled { opacity: 0.45; cursor: default; }
+  button.primary {
+    background: var(--accent); color: #fff; border-color: transparent; font-weight: 600;
+  }
+  button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+  button.icon-btn { padding: 5px 8px; flex-shrink: 0; }
+  button.danger-btn { color: var(--danger); }
+  .btn-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
+  }
+  .btn-grid button.full { grid-column: 1 / -1; }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; color: var(--muted); margin-bottom: 8px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #9ca3af; }
+  .dot.on { background: #22c55e; }
+  .dot.pure { background: #f59e0b; }
+  .tip {
+    font-size: 11.5px; color: var(--muted); line-height: 1.5; margin: 2px 2px 0;
+  }
+</style>
+</head>
+<body>
+  <div class="status-pill">
+    <span id="status-dot" class="dot"></span>
+    <span id="status-text">正在检测 Antigravity 状态…</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title">启动与自动接管</div>
+    <label class="chk"><input type="checkbox" id="chk-intro"> 打开 Antigravity 时播放开屏动画</label>
+    <label class="chk"><input type="checkbox" id="chk-loop"> 保留循环动态壁纸</label>
+    <label class="chk"><input type="checkbox" id="chk-takeover"> 点原图标启动时自动接管为完整流光模式</label>
+    <label class="chk"><input type="checkbox" id="chk-autostart"> 登录 Windows 时自动在后台驻留流光伴侣</label>
+  </div>
+
+  <div class="section">
+    <div class="section-title">画面与音量（实时同步）</div>
+    <div class="slider-row">
+      <div class="slider-head"><span>背景不透明度</span><span class="slider-val" id="val-alpha">25%</span></div>
+      <input type="range" id="rng-alpha" min="0" max="100" step="1" value="25">
+    </div>
+    <div class="slider-row">
+      <div class="slider-head"><span>开屏音量</span><span class="slider-val" id="val-vol">100%</span></div>
+      <input type="range" id="rng-vol" min="0" max="100" step="1" value="100">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">开场与循环背景预设</div>
+    <div class="preset-row">
+      <span class="preset-label">下次开场动画</span>
+      <select id="sel-intro"></select>
+      <button class="icon-btn" id="add-intro" title="导入本地开场视频 (MP4 / MOV / M4V)">＋导入</button>
+      <button class="icon-btn danger-btn" id="del-intro" title="将当前导入视频移到回收站" hidden>删除</button>
+    </div>
+    <div class="preset-row">
+      <span class="preset-label">默认循环背景</span>
+      <select id="sel-loop"></select>
+      <button class="icon-btn" id="add-loop" title="导入本地循环背景视频">＋导入</button>
+      <button class="icon-btn danger-btn" id="del-loop" title="将当前导入视频移到回收站" hidden>删除</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">快捷操作</div>
+    <div class="btn-grid">
+      <button class="primary full" id="btn-full">以完整流光模式启动 / 重开</button>
+      <button id="btn-library">素材库（背景与音乐）…</button>
+      <button id="btn-glow">流光与桌宠设置…</button>
+      <button id="btn-preview-intro">播放一次开屏动画</button>
+      <button id="btn-preview-loop">开启外置循环背景</button>
+      <button id="btn-refresh">刷新流光界面</button>
+      <button id="btn-stop">关掉外置动画 / 背景</button>
+    </div>
+  </div>
+
+  <p class="tip">
+    从右下角系统托盘图标可随时切换预设与调节滑条；完整模式下也可在 Antigravity 窗口右上角点击「反重力设置」（<code>Ctrl+Alt+B</code>）调节 21 项毛玻璃外观，或按 <code>Ctrl+Alt+G</code> 打开输入框流光与桌宠。
+  </p>
+
+  <script src="settings.js"></script>
+</body>
+</html>

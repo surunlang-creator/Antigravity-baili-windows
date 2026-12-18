@@ -1,0 +1,20 @@
+{
+  "title": "Antigravity",
+  "subtitle": "欢迎来到反重力智能工作空间",
+  "englishSubtitle": "WHERE TWIN STARS ALIGN",
+  "durationSeconds": 25.267,
+  "exportWidth": 1920,
+  "exportHeight": 1080,
+  "exportFps": 60,
+  "exportBitrate": 40000000,
+  "audioFile": "assets/startup-audio.m4a",
+  "backgroundStrength": 0.25,
+  "liveMaxWidth": 3840,
+  "wallpaperFile": "../antigravity/loop.mp4",
+  "handoffFile": "handoff.mp4",
+  "workEntrySeconds": 1.5,
+  "wallpaperCycle": "single-periodic",
+  "panelOpacity": 0.24,
+  "backgroundFps": 60,
+  "reduceMotion": false
+}

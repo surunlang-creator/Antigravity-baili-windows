@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src file: http://127.0.0.1:* data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Antigravity · 白璃流光 浮层</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; user-select: none; }
+  #stage { position: absolute; inset: 0; overflow: hidden; opacity: 0; background: transparent; will-change: opacity; }
+  #stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: transparent; opacity: 0; }
+  #stage video.on { opacity: 1; }
+  #skip {
+    position: absolute; top: 48px; right: 18px; width: 96px; height: 32px; box-sizing: border-box;
+    border-radius: 16px; background: rgba(20, 20, 20, .72); border: 1px solid rgba(255, 255, 255, .45);
+    color: #fff; font: 600 13px/30px "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif; text-align: center;
+    cursor: pointer; opacity: 0; transition: opacity .25s ease; pointer-events: none;
+  }
+  #skip.on { opacity: 1; pointer-events: auto; }
+  #skip:hover { background: rgba(40, 40, 40, .85); }
+  #sub {
+    position: absolute; left: 50%; bottom: 15%; transform: translate(-50%, 50%); max-width: calc(100% - 40px);
+    color: #fff; text-align: center; white-space: nowrap; opacity: 0; pointer-events: none;
+    font-family: "Bodoni MT", "Bodoni 72", Georgia, "Times New Roman", serif; font-style: italic;
+    -webkit-text-stroke: 0; paint-order: stroke fill;
+    text-shadow: 0 0 2px rgba(0,0,0,.95), 0 0 3px rgba(0,0,0,.9), 0 0 calc(var(--fs, 24px) * .25) rgba(0,0,0,.75);
+  }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <video id="intro" playsinline preload="auto"></video>
+    <video id="loop" playsinline preload="auto" muted loop></video>
+    <div id="sub"></div>
+  </div>
+  <div id="skip" role="button" aria-label="跳过动画">跳过动画 ›</div>
+  <script src="overlay.js"></script>
+</body>
+</html>

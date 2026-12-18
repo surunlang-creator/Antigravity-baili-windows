@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>反重力流光托盘菜单</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: rgba(248, 249, 252, 0.96);
+    --border: rgba(0, 0, 0, 0.14);
+    --sep: rgba(0, 0, 0, 0.08);
+    --text: #1c1e21;
+    --muted: #656d76;
+    --hover: rgba(59, 130, 246, 0.13);
+    --accent: #3b82f6;
+    --danger: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: rgba(30, 33, 40, 0.97);
+      --border: rgba(255, 255, 255, 0.15);
+      --sep: rgba(255, 255, 255, 0.09);
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --hover: rgba(96, 165, 250, 0.18);
+      --accent: #60a5fa;
+      --danger: #f87171;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: transparent;
+    font: 12.5px/1.35 "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+    color: var(--text);
+    user-select: none;
+    overflow: hidden;
+  }
+  #menu {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  }
+  .sep { height: 1px; background: var(--sep); margin: 5px 6px; }
+  .hdr { padding: 4px 10px 2px; font-size: 11px; font-weight: 600; color: var(--muted); }
+  .item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 10px; border-radius: 6px; cursor: pointer; gap: 8px;
+  }
+  .item:hover:not(.disabled) { background: var(--hover); }
+  .item.disabled { opacity: 0.4; cursor: default; }
+  .item .chk { width: 14px; font-weight: 700; color: var(--accent); flex-shrink: 0; }
+  .item .lbl { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .arrow { color: var(--muted); font-size: 11px; }
+  .subpanel {
+    display: none; padding: 3px 4px 4px 14px; max-height: 150px; overflow-y: auto;
+  }
+  .subpanel.open { display: block; }
+  .asset-row {
+    display: flex; align-items: center; padding: 4px 8px; border-radius: 5px; cursor: pointer; gap: 6px;
+  }
+  .asset-row:hover { background: var(--hover); }
+  .asset-row .del {
+    opacity: 0; font-size: 11px; color: var(--danger); padding: 1px 5px; border-radius: 4px;
+  }
+  .asset-row:hover .del { opacity: 1; }
+  .asset-row .del:hover { background: rgba(220, 38, 38, 0.15); }
+  .slider-box { padding: 4px 10px 6px; }
+  .slider-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
+  .slider-top span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; height: 16px; }
+</style>
+</head>
+<body>
+  <div id="menu">
+    <div class="item" id="fold-intro"><span class="lbl">下次开场动画</span><span class="arrow" id="arr-intro">▸</span></div>
+    <div class="subpanel" id="sub-intro"></div>
+
+    <div class="item" id="fold-loop"><span class="lbl">默认循环背景</span><span class="arrow" id="arr-loop">▸</span></div>
+    <div class="subpanel" id="sub-loop"></div>
+
+    <div class="sep"></div>
+    <div class="item" data-act="open-full"><span class="lbl">以完整流光模式启动 / 重开…</span></div>
+    <div class="item" data-act="open-library"><span class="lbl">素材库 · 循环背景与音乐…</span></div>
+    <div class="item" data-act="open-glow"><span class="lbl">流光与桌宠设置…</span></div>
+    <div class="item" data-act="refresh-interface"><span class="lbl">刷新流光界面</span></div>
+
+    <div class="sep"></div>
+    <div class="hdr">打开 Antigravity 时</div>
+    <div class="item" id="tog-intro"><span class="chk" id="ck-intro"></span><span class="lbl">播放开屏动画</span></div>
+    <div class="item" id="tog-loop"><span class="chk" id="ck-loop"></span><span class="lbl">保留循环背景</span></div>
+    <div class="item" id="tog-takeover"><span class="chk" id="ck-takeover"></span><span class="lbl">点原图标时自动接管完整流光</span></div>
+
+    <div class="sep"></div>
+    <div class="slider-box">
+      <div class="slider-top"><span>背景不透明度</span><span id="v-alpha">25%</span></div>
+      <input type="range" id="r-alpha" min="0" max="100" step="1" value="25">
+    </div>
+    <div class="slider-box">
+      <div class="slider-top"><span>开屏音量</span><span id="v-vol">100%</span></div>
+      <input type="range" id="r-vol" min="0" max="100" step="1" value="100">
+    </div>
+
+    <div class="sep"></div>
+    <div class="hdr">现在，在 Antigravity 窗口上</div>
+    <div class="item" data-act="preview-intro"><span class="lbl">播放一次开屏动画</span></div>
+    <div class="item" data-act="preview-loop"><span class="lbl">开启外置循环背景</span></div>
+    <div class="item" id="it-stop" data-act="stop-show"><span class="lbl">关掉外置动画 / 背景</span></div>
+
+    <div class="sep"></div>
+    <div class="item" data-act="open-settings"><span class="lbl">反重力设置窗口…</span></div>
+    <div class="item" data-act="quit"><span class="lbl">退出反重力流光监听</span></div>
+  </div>
+  <script src="tray-popup.js"></script>
+</body>
+</html>
